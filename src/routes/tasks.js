@@ -1,17 +1,14 @@
 // Các route của việc: xem danh sách, xem một việc, thêm việc, đánh dấu xong.
 const { sendJson, sendError, readJsonBody } = require('../utils/http');
-const { parseId, cleanTitle, parseFlag } = require('../utils/input');
+const { parseId, cleanTitle } = require('../utils/input');
 const { isValidDate } = require('../utils/date');
+const { parseTaskFilter, filterTasks } = require('../utils/task-filter');
 const { readTasks, writeTasks, readMembers, findTask } = require('../store');
 
 function handleListTasks(req, res, params, query) {
-  let tasks = readTasks();
-  if (query.has('done')) {
-    const done = parseFlag(query.get('done'));
-    if (done === undefined) return sendError(res, 400, 'INVALID_QUERY', 'Tham số done chỉ nhận true hoặc false.');
-    tasks = tasks.filter(t => t.done === done);
-  }
-  sendJson(res, 200, tasks);
+  const { filter, error } = parseTaskFilter(query);
+  if (error) return sendError(res, 400, 'INVALID_QUERY', error);
+  sendJson(res, 200, filterTasks(readTasks(), filter));
 }
 
 function handleGetTask(req, res, params) {
