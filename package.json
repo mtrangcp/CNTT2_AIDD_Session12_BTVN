@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node src/server.js",
     "test": "node --test",
+    "build": "node build.js",
     "check": "node scripts/check-names.js && node --test"
   }
 }

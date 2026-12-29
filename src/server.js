@@ -4,9 +4,13 @@ const { sendError } = require('./utils/http');
 const { handleListTasks, handleGetTask, handleCreateTask, handleCompleteTask, handleCancelTask } = require('./routes/tasks');
 const { handleListMembers } = require('./routes/members');
 const { handleWeeklyReport } = require('./routes/reports');
+const { handleShowBoard, handleShowScript, handleShowStyles } = require('./routes/web');
 
 // Mỗi dòng: phương thức, mẫu đường dẫn, hàm xử lý. Dòng trên được thử trước.
 const routes = [
+  ['GET', /^\/$/, handleShowBoard],
+  ['GET', /^\/app\.js$/, handleShowScript],
+  ['GET', /^\/styles\.css$/, handleShowStyles],
   ['GET', /^\/tasks$/, handleListTasks],
   ['POST', /^\/tasks$/, handleCreateTask],
   ['GET', /^\/tasks\/([^/]+)$/, handleGetTask],
