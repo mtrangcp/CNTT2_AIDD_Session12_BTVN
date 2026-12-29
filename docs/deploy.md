@@ -19,6 +19,8 @@ Mở `http://localhost:3000/`. Trên macOS hoặc Linux, dùng cùng lệnh npm 
 
 ## Web Service trên Render
 
+Bản chạy: [Todo v0.2 trên Render](https://cntt2-aidd-session12-btvn.onrender.com/).
+
 1. Chọn Web Service, repo `mtrangcp/CNTT2_AIDD_Session12_BTVN`, nhánh `main`, runtime Node.
 2. Đặt `NODE_VERSION=22.18.0`, `TODO_WEB_DIR=dist`, `TODO_DATA_DIR=tmp/render-demo`. Render cấp `PORT` khi chạy. Các biến này không chứa bí mật.
 3. Build command là `npm run build && mkdir -p tmp/render-demo && cp data/tasks.json data/members.json tmp/render-demo/`. Start command là `npm start`. Kiểm tra health check tại `/`.

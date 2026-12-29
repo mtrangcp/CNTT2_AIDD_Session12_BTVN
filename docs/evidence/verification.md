@@ -1,6 +1,6 @@
 # Bảng kiểm bản 0.2
 
-- Link chạy: đang chuẩn bị triển khai trên Render.
+- Link chạy: [Todo v0.2 trên Render](https://cntt2-aidd-session12-btvn.onrender.com/).
 - Commit phát hành: đối chiếu bằng tag [`v0.2`](https://github.com/mtrangcp/CNTT2_AIDD_Session12_BTVN/releases/tag/v0.2).
 - Bản nền: tag `V1`, commit `e750b0d`, 28/28 test.
 
@@ -21,12 +21,14 @@
 
 | Tiêu chí | Ở máy (Chrome, agent thao tác) | Trên mạng |
 |---|---|---|
-| C1 | Hủy #2 và tải lại trang. Cùng ID, tên, hạn và người phụ trách, nhãn **Đã hủy**. [Ảnh](web-cancelled.jpg) | Chờ triển khai. |
-| C2 | Hủy #1 đã hoàn thành. Báo “Việc đã hoàn thành nên không thể hủy.” [Ảnh](web-completed-refused.jpg) | Chờ triển khai. |
-| C3 | Hủy #2 lần hai. Báo “Việc đã được hủy.” Chỉ còn một dòng #2. [Ảnh](web-duplicate-refused.jpg) | Chờ triển khai. |
-| C4 | Thử số 999 và 0. Web báo không có việc hoặc yêu cầu số nguyên dương. [Ảnh 404](web-missing-refused.jpg) | Chờ triển khai. |
-| C5 | Bộ lọc **Đang mở** hiện #3–#6. **Tất cả** vẫn có #2. Tổng việc mở giảm từ 5 xuống 4. Báo cáo tuần và đếm theo thành viên qua test. [Ảnh bộ lọc](web-open-filter.jpg) | Chờ triển khai. |
-| C6 | Mở sáu dòng V1, thêm và hoàn thành #7. Kiểm đường hoàn thành việc đã hủy qua test API. [Ảnh đầu](web-before.jpg) · [Ảnh sau](web-legacy-and-new.jpg) | Chờ triển khai. |
+| C1 | Hủy #2 và tải lại trang. Cùng ID, tên, hạn và người phụ trách, nhãn **Đã hủy**. [Ảnh](web-cancelled.jpg) | API: tạo và hủy việc mẫu #7, đọc lại đúng một dòng. |
+| C2 | Hủy #1 đã hoàn thành. Báo “Việc đã hoàn thành nên không thể hủy.” [Ảnh](web-completed-refused.jpg) | Chrome hiện lỗi từ chối. [Ảnh trên Render](web-render-refused.jpg) |
+| C3 | Hủy #2 lần hai. Báo “Việc đã được hủy.” Chỉ còn một dòng #2. [Ảnh](web-duplicate-refused.jpg) | API: hủy #7 lần hai trả 409. |
+| C4 | Thử số 999 và 0. Web báo không có việc hoặc yêu cầu số nguyên dương. [Ảnh 404](web-missing-refused.jpg) | API: số 999 trả 404, số 0 trả 400. |
+| C5 | Bộ lọc **Đang mở** hiện #3–#6. **Tất cả** vẫn có #2. Tổng việc mở giảm từ 5 xuống 4. Báo cáo tuần và đếm theo thành viên qua test. [Ảnh bộ lọc](web-open-filter.jpg) | API: việc đã hủy rời bộ lọc mở và số việc mở giảm 1. |
+| C6 | Mở sáu dòng V1, thêm và hoàn thành #7. Kiểm đường hoàn thành việc đã hủy qua test API. [Ảnh đầu](web-before.jpg) · [Ảnh sau](web-legacy-and-new.jpg) | API: sáu dòng V1 giữ nguyên và vẫn tạo, hoàn thành được việc mới. |
+
+[Log smoke test HTTPS](render-smoke.txt) chạy trên cùng mã ứng dụng của bản phát hành.
 
 ## Dữ liệu từ bản nền
 
