@@ -1,4 +1,4 @@
-// Các route của việc: xem danh sách, xem một việc, thêm việc, đánh dấu xong.
+// Các route của việc: xem, thêm, hoàn thành và hủy việc.
 const { sendJson, sendError, readJsonBody } = require('../utils/http');
 const { parseId, cleanTitle } = require('../utils/input');
 const { isValidDate } = require('../utils/date');
@@ -46,9 +46,29 @@ function handleCompleteTask(req, res, params) {
   const tasks = readTasks();
   const task = findTask(tasks, id);
   if (!task) return sendError(res, 404, 'TASK_NOT_FOUND', `Không có việc #${id}.`);
+  if (task.cancelled === true) {
+    return sendError(res, 409, 'TASK_STATE_CONFLICT', 'Việc đã được hủy.');
+  }
   task.done = true;
   writeTasks(tasks);
   sendJson(res, 200, task);
 }
 
-module.exports = { handleListTasks, handleGetTask, handleCreateTask, handleCompleteTask };
+function handleCancelTask(req, res, params) {
+  const id = parseId(params[0]);
+  if (id === null) return sendError(res, 400, 'INVALID_ID', 'Số của việc phải là số nguyên dương.');
+  const tasks = readTasks();
+  const task = findTask(tasks, id);
+  if (!task) return sendError(res, 404, 'TASK_NOT_FOUND', `Không có việc #${id}.`);
+  if (task.done) {
+    return sendError(res, 409, 'TASK_STATE_CONFLICT', 'Việc đã hoàn thành nên không thể hủy.');
+  }
+  if (task.cancelled === true) {
+    return sendError(res, 409, 'TASK_STATE_CONFLICT', 'Việc đã được hủy.');
+  }
+  task.cancelled = true;
+  writeTasks(tasks);
+  sendJson(res, 200, task);
+}
+
+module.exports = { handleListTasks, handleGetTask, handleCreateTask, handleCompleteTask, handleCancelTask };
