@@ -50,8 +50,22 @@ Repo này dựng sẵn cho Bài 8 bằng `starter/setup-after-task3.js`: ba vòn
 - Agent có làm sang task sau, hay tự commit không: không.
 - Chỗ plan không khớp khi chạy (ví dụ dòng `Expected` của plan cũ): plan ghi `pass 6`, chạy thật ra `pass 10`, `pass 17`, `pass 23`.
 
-## 4. Nâng cao: test trường hợp biên (bỏ trống nếu không làm)
+## 4. Nâng cao: test trường hợp biên
+
+Lớp thực hiện mục 4: **CNTT2**.
+
+Sau khi đọc ba tệp test cốt lõi, còn năm trường hợp chưa có kiểm thử HTTP: ngày `due_to` không có thật, khoảng hạn đúng một ngày, `assignee_id=0`, ID người phụ trách ngoài nhóm và ô tìm chỉ có dấu cách. Test dùng app với bản sao dữ liệu tạm. Mã HTTP và danh sách việc mong đợi được ghi trực tiếp từ spec và dữ liệu mẫu.
+
+`npm run check` ở bản dựng đạt 23/23. Lần đầu chạy riêng `node --test test/edge.test.js` có 1 đạt, 4 trượt. Hai ca đầu vào sai nhận `200` thay vì `400 INVALID_QUERY`. Hai ca lọc theo ngày và người phụ trách trả cả 6 việc thay vì `[3]` và `[]`. Ca chỉ có dấu cách đã đúng với dữ liệu gốc.
+
+Route `GET /tasks` chỉ nối bộ lọc `done`, dù đã có các hàm đọc tham số và lọc trong `src/utils/task-filter.js`. Commit `9fc3348` nối lại hai hàm và cập nhật tài liệu API. Sau khi sửa, 5/5 test biên và 28/28 test toàn bộ đạt. Commit `070868b` thêm riêng tệp test, giữ nguyên test cốt lõi và dữ liệu gốc.
 
 | Tên test biên | Tiêu chí hoặc câu của spec | Bản sai cố ý bắt được (chép từ `node ../check.mjs advanced todo-api`) |
 |---|---|---|
-| ... | ... | ... |
+| Tiêu chí 15: due_to là ngày không có thật trả INVALID_QUERY | 15 | ngày chỉ kiểm dạng YYYY-MM-DD, nhận cả ngày không có thật; chỉ kiểm ngày của due_from, bỏ qua due_to |
+| Tiêu chí 11, 16: khoảng hạn đúng một ngày trả việc #3 | 11, 16 | khoảng hạn một ngày (due_from bằng due_to) bị coi là ngược; nhiều bộ lọc chỉ cần thỏa một; lọc theo hạn giữ cả việc chưa có hạn; due_from không tính ngày đầu; due_to không tính ngày cuối |
+| Tiêu chí 14: assignee_id=0 trả INVALID_QUERY | 14, số thành viên phải là số nguyên dương | assignee_id nhận số 0 |
+| Tiêu chí 13: assignee_id ngoài nhóm trả mảng rỗng | 13 | assignee_id không có trong nhóm báo lỗi thay vì trả mảng rỗng; nhiều bộ lọc chỉ cần thỏa một |
+| Tiêu chí 5, 6: ô tìm chỉ có dấu cách trả đủ sáu việc | 5, 6, ô tìm rỗng là không tìm | không bỏ khoảng trắng nào (ô tìm chỉ có dấu cách không còn là rỗng) |
+
+Trong 18 bản sai, test cốt lõi bắt 14. Chỉ test biên bắt được 4 bản: `assignee_id` nhận số 0, ID ngoài nhóm bị báo lỗi, bỏ kiểm ngày `due_to`, và coi khoảng hạn một ngày là khoảng ngược. Không còn bản sai nào lọt qua toàn bộ bộ test.
